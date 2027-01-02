@@ -2,7 +2,7 @@ import { ArrowDown, BellRing, Camera, CircleAlert, Hash, Mail, Search } from 'lu
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import Blister from '../components/Blister.jsx';
-import InstallButton from '../components/InstallButton.jsx';
+import { InstallBanner } from '../components/InstallButton.jsx';
 import MedicineCard from '../components/MedicineCard.jsx';
 import ScanDemo, { exampleScan } from '../components/ScanDemo.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
@@ -361,14 +361,7 @@ export default function Landing() {
             <h2 id="faq">Good to know</h2>
             <div>{QUESTIONS.map(([question, answer]) => <Accordion key={question} title={question}><p className="muted">{answer}</p></Accordion>)}</div>
           </section>
-          <section className="install-banner" aria-labelledby="install-app">
-            <img src="/icon-192.png" alt="" width="56" height="56" loading="lazy" />
-            <div className="install-banner-text">
-              <h2 id="install-app">Get the PingPharma app</h2>
-              <p className="muted">Install it on your phone or computer for one-tap access and full-screen view. Works on Android, iPhone and desktop—no app store needed.</p>
-            </div>
-            <InstallButton className="btn-primary btn-large install-banner-btn" label="Install app" iconSize={19} />
-          </section>
+          <InstallBanner />
         </div>
         <section className="closing">
           <div className="landing-wrap">
